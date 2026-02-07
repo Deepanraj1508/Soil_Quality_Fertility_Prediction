@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SoilSense | Fertility Intelligence</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>SoilSense</h1>
+        <p>Advanced Fertility Analysis Platform</p>
+      </header>
+
+      <main class="dashboard">
+        <!-- Input Section -->
+        <section class="card prediction-form">
+          <h2>Nutrient Analysis</h2>
+          <p style="margin-bottom: 2rem; color: var(--text-secondary)">
+            Enter the elemental composition of your soil sample.
+          </p>
+          <form id="soilForm">
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="N">Nitrogen (N)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="N"
+                  id="N"
+                  required
+                  value="138"
+                />
+              </div>
+              <div class="input-group">
+                <label for="P">Phosphorous (P)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="P"
+                  id="P"
+                  required
+                  value="8.6"
+                />
+              </div>
+              <div class="input-group">
+                <label for="K">Potassium (K)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="K"
+                  id="K"
+                  required
+                  value="560"
+                />
+              </div>
+              <div class="input-group">
+                <label for="ph">pH Level</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="ph"
+                  id="ph"
+                  required
+                  value="7.46"
+                />
+              </div>
+              <div class="input-group">
+                <label for="ec">Conductivity (EC)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="ec"
+                  id="ec"
+                  required
+                  value="0.62"
+                />
+              </div>
+              <div class="input-group">
+                <label for="oc">Organic Carbon</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="oc"
+                  id="oc"
+                  required
+                  value="0.70"
+                />
+              </div>
+              <div class="input-group">
+                <label for="S">Sulfur (S)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="S"
+                  id="S"
+                  required
+                  value="5.9"
+                />
+              </div>
+              <div class="input-group">
+                <label for="zn">Zinc (Zn)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="zn"
+                  id="zn"
+                  required
+                  value="0.24"
+                />
+              </div>
+              <div class="input-group">
+                <label for="fe">Iron (Fe)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="fe"
+                  id="fe"
+                  required
+                  value="0.31"
+                />
+              </div>
+              <div class="input-group">
+                <label for="cu">Copper (Cu)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="cu"
+                  id="cu"
+                  required
+                  value="0.77"
+                />
+              </div>
+              <div class="input-group">
+                <label for="Mn">Manganese (Mn)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="Mn"
+                  id="Mn"
+                  required
+                  value="8.71"
+                />
+              </div>
+              <div class="input-group">
+                <label for="B">Boron (B)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="B"
+                  id="B"
+                  required
+                  value="0.11"
+                />
+              </div>
+
+              <button type="submit" class="btn-predict">
+                Analyze Soil Fertility
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Results Section -->
+        <section class="card result-card">
+          <div id="loadingSpinner" class="loading-spinner"></div>
+
+          <div id="resultPlaceholder" class="result-placeholder">
+            <img
+              src="https://img.icons8.com/fluency/96/000000/soil.png"
+              alt="Soil Icon"
+            />
+            <h3>Awaiting Analysis</h3>
+            <p>Provide nutrient data to see the fertility score.</p>
+          </div>
+
+          <div id="resultContent" class="result-content">
+            <h2 style="font-size: 1.2rem; color: var(--text-secondary)">
+              Fertility Status
+            </h2>
+            <div id="predictionLabel" class="result-label">Fertile</div>
+            <p class="result-details">
+              Based on the provided nitrogen, phosphorous, and mineral levels,
+              your soil has been classified by our model.
+            </p>
+            <div
+              style="
+                margin-top: 2rem;
+                padding: 1rem;
+                background: rgba(76, 175, 80, 0.1);
+                border-radius: 12px;
+                font-size: 0.9rem;
+              "
+            >
+              💡 Optimization tips: Adjust your fertilizer mix based on specific
+              nutrient deficiencies.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>
